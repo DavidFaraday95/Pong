@@ -1,5 +1,4 @@
 #include "raylib.h"
-#include <cmath>
 
 struct Ball {
     float x, y;
@@ -78,20 +77,9 @@ int main() {
         Rectangle leftPaddleRec = {leftPaddle.x, leftPaddle.y, leftPaddle.width, leftPaddle.height};
         Rectangle rightPaddleRec = {rightPaddle.x, rightPaddle.y, rightPaddle.width, rightPaddle.height};
         
-        float ballSpeed = sqrtf(ball.speedX * ball.speedX + ball.speedY * ball.speedY);
-
-        if (CheckCollisionCircleRec({ball.x, ball.y}, ball.radius, leftPaddleRec)) {
-            float hitPos = (ball.y - (leftPaddle.y + leftPaddle.height / 2)) / (leftPaddle.height / 2);
-            float angle = hitPos * 60.0f * DEG2RAD;
-            ball.speedX =  ballSpeed * cosf(angle);
-            ball.speedY =  ballSpeed * sinf(angle);
-        }
-
-        if (CheckCollisionCircleRec({ball.x, ball.y}, ball.radius, rightPaddleRec)) {
-            float hitPos = (ball.y - (rightPaddle.y + rightPaddle.height / 2)) / (rightPaddle.height / 2);
-            float angle = hitPos * 60.0f * DEG2RAD;
-            ball.speedX = -ballSpeed * cosf(angle);
-            ball.speedY =  ballSpeed * sinf(angle);
+        if (CheckCollisionCircleRec({ball.x, ball.y}, ball.radius, leftPaddleRec) ||
+            CheckCollisionCircleRec({ball.x, ball.y}, ball.radius, rightPaddleRec)) {
+            ball.speedX = -ball.speedX;
         }
 
         // Scoring
